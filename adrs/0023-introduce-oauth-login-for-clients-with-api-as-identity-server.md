@@ -2,27 +2,38 @@
 
 * Status: superseded
 * Deciders: Downlord, Brutus5000
-* Date: 27.12.2016
+* Date: 20.12.2016
 
 ## Context and Problem Statement
 
 The FAF client so far used the lobby server protocol for authentication. This does not scale for (web-)apps outside the client and also hinders adding personalized features / authorization features to the API.
 
-Therefore we want to introduce the OAuth 2.0 security standard for api login.
+The Python API (see ADR-0017) already acted as an OAuth 2.0 provider since 10.04.2015; the website and the voting app
+(see ADR-0022) used it in November 2016. With the move to the Java API (see ADR-0024) the question was where the
+identity server should live in the future.
+
+Therefore we want to use the OAuth 2.0 security standard for the api login of the clients as well, with the identity
+server built into the Java API.
 
 ## Decision Drivers <!-- optional -->
 
-* Spring Framework used in the Java-API support builtin OAuth 2 compliant identity server almost out-of-the-box.
+* Spring Framework used in the Java-API supports a built-in OAuth 2 compliant identity server almost out-of-the-box.
 * External tools add additional complexity and limitations (e.g. username change)
 
 ## Considered Options
 
-* Add OAuth identity server to the API
+* Add OAuth identity server to the (Java) API
+* Keep the OAuth provider in the Python API
 * Add additional service like Keycloak
 
 ## Decision Outcome
 
-Chosen option: "Add OAuth identity server to the API"
+Chosen option: "Add OAuth identity server to the (Java) API"
+
+The OAuth requirements were collected on 20.12.2016, and the first prototype of the Java API already contained OAuth
+(via Spring Security OAuth2) on 23.12.2016.
+
+Superseded by ADR-0046.
 
 ### Positive Consequences <!-- optional -->
 

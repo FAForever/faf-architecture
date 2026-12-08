@@ -1,12 +1,14 @@
 # Using UnrealIRCd with Anope as chat server
 
 * Status: superseded
-* Deciders: ZePil0t
-* Date: around 2013
+* Deciders: ZePilOt, nozon
+* Date: 27.05.2013
 
 ## Context and Problem Statement
 
 * The lobby needs a chat solution
+* An IRC based lobby chat existed already in 2012. There is no evidence which IRC server software was used back then.
+* On 27.05.2013 nozon added authentication via Anope (NickServ), so that chat nicknames are tied to FAF accounts.
 
 ## Decision Drivers <!-- optional -->
 
@@ -20,6 +22,8 @@
 ## Decision Outcome
 
 Chosen option: "UnrealIRCd with Anope", there is no further reasoning documented.
+
+Superseded by ADR-0057. See also ADR-0063.
 
 ### Positive Consequences <!-- optional -->
 

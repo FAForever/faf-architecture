@@ -1,7 +1,7 @@
 # Use Flyway for database schema management
 
 * Status: accepted
-* Deciders: Sheeo, Downlord
+* Deciders: Downlord
 * Date: 15.09.2016
 
 ## Context and Problem Statement
@@ -11,7 +11,7 @@ Flyway is an imperative way to version control any kind of database changes and 
 
 ## Decision Drivers <!-- optional -->
 
-* Defacto standard, well known
+* De facto standard, well known
 * easy to understand, uses plain SQL
 
 ## Considered Options
@@ -22,3 +22,5 @@ Flyway is an imperative way to version control any kind of database changes and 
 ## Decision Outcome
 
 Chosen option: "Flyway"
+
+Downlord put the new database migration with Flyway on the agenda of the developer conference in September 2016.

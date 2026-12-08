@@ -1,14 +1,14 @@
 # Use Python and xdelta3 for creating a patching service
 
 * Status: superseded
-* Deciders: ZePil0t
-* Date: around 2013
+* Deciders: ZePilOt
+* Date: 24.02.2014
 
 ## Context and Problem Statement
 
-* It's 2013 and many users still have very low bandwith (56k).
+* It's 2014 and many users still have very low bandwidth (56k).
 * Game patches should be as small as possible.
-* Since only a few files per patch are changed, a delta between to patches would save lots of bandwith.
+* Since only a few files per patch are changed, a delta between two patches would save lots of bandwidth.
 
 ## Decision Drivers <!-- optional -->
 
@@ -18,11 +18,14 @@
 ## Considered Options
 
 * Python and Xdelta3
+* bsdiff (used by the client for delta patches before, since at least 08.2012)
 * We have no knowledge about other options considered back then.
 
 ## Decision Outcome
 
-Chosen option: "Python and Xdelta3", there is no further reasoning documented.
+Chosen option: "Python and Xdelta3", there is no further reasoning documented. It replaced bsdiff.
+
+Superseded by ADR-0040. See also ADR-0026 (BiReUS).
 
 ### Positive Consequences <!-- optional -->
 
@@ -31,4 +34,4 @@ Chosen option: "Python and Xdelta3", there is no further reasoning documented.
 ### Negative Consequences <!-- optional -->
 
 * more disk space on the server needed for the delta
-* (reality) due the flaw that almost all files were zipped, delta-patching made most patches actually bigger than a fresh download
+* (reality) due to the flaw that almost all files were zipped, delta-patching made most patches actually bigger than a fresh download

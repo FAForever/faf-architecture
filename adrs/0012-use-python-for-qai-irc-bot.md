@@ -1,7 +1,7 @@
 # Use Python for QAI (IRC chat bot)
 
 * Status: superseded
-* Deciders: ZePil0t
+* Deciders: ZePilOt
 * Date: 18.10.2014
 
 ## Context and Problem Statement
@@ -22,3 +22,5 @@
 ## Decision Outcome
 
 Chosen option: "Python", there is no further reasoning documented.
+
+Superseded by ADR-0041.

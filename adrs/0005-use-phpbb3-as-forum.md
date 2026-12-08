@@ -1,8 +1,8 @@
 # Using phpBB3 as forum software
 
 * Status: superseded
-* Deciders: ZePil0t
-* Date: around 2013
+* Deciders: ZePilOt
+* Date: around 2011
 
 ## Context and Problem Statement
 
@@ -10,7 +10,7 @@
 
 ## Decision Drivers <!-- optional -->
 
-* phpBB3 is the most popular free software, basically the defacto standard.
+* phpBB3 is the most popular free software, basically the de facto standard.
 
 ## Considered Options
 
@@ -20,6 +20,8 @@
 ## Decision Outcome
 
 Chosen option: "phpBB3", there is no further reasoning documented.
+
+Superseded by ADR-0037 (NodeBB). See also ADR-0045 (static archive).
 
 ### Positive Consequences <!-- optional -->
 

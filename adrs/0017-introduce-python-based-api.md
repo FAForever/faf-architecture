@@ -2,7 +2,7 @@
 
 * Status: superseded
 * Deciders: Sheeo, Eximius
-* Date: 08.04.2015
+* Date: 01.04.2015
 
 ## Context and Problem Statement
 
@@ -17,13 +17,19 @@
 
 ## Considered Options
 
-* Add new application use Python with flask
+* Add new application using Python with Django
+* Add new application using Python with flask
 * Add more php code
 * Extend lobby server tcp protocol
 
 ## Decision Outcome
 
-Chosen option: "Add new application use Python with flask", there is no further reasoning documented.
+Chosen option: "Add new application using Python with flask"
+
+Django was planned first (31.03.2015). On 01.04.2015 the developers went with flask instead, as Eximius had already
+written code with flask and it was considered more lightweight and flexible.
+
+Superseded by ADR-0024.
 
 ### Positive Consequences <!-- optional -->
 
@@ -31,4 +37,4 @@ Chosen option: "Add new application use Python with flask", there is no further 
 
 ### Negative Consequences <!-- optional -->
 
-* additional architectural complexity for a transitioning period (until e.g. all PHP code can is removed)
+* additional architectural complexity for a transitioning period (until e.g. all PHP code is removed)

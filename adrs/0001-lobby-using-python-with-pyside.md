@@ -1,8 +1,8 @@
-# Using Python and PyQt for the lobby server 
+# Using Python and PySide for the lobby server
 
 * Status: superseded
-* Deciders: ZePil0t
-* Date: around 2013
+* Deciders: ZePilOt
+* Date: around 2011
 
 ## Context and Problem Statement
 
@@ -14,28 +14,31 @@ A technology stack has to be selected.
 
 * The developer has skills in Python and PHP.
 * Python is very popular
-* PHP can not handle long running connecions
+* PHP can not handle long running connections
 
 ## Considered Options
 
-* Python with PyQt
+* Python with PySide
 * C++ / Qt (probably)
 * We have no knowledge about other options considered back then.
 
 ## Decision Outcome
 
 Chosen option: "Python", there is no further reasoning documented.
+The server was built on the Qt networking classes (e.g. QTcpServer) via the PySide bindings.
+
+Superseded by ADR-0015.
 
 ### Positive Consequences <!-- optional -->
 
 * Python has a low entry barrier as a programming language
 * Python has a garbage collector making development easier
 * Qt is a well-known stable set of networking classes
-* PyQt is a bridge technology.
+* PySide is a bridge technology.
 
 ### Negative Consequences <!-- optional -->
 
 * Python can only run single threaded. Should the server load ever exceed one core, other solutions must be looked at.
-* Python has a weak type system (in 2013)
-* PyQt is badly documented and the further development unclear
+* Python has a weak type system (in 2011)
+* PySide is badly documented and the further development unclear
 * Setting up the stack across different OS architectures is difficult

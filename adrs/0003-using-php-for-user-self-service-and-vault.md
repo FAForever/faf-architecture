@@ -1,12 +1,13 @@
-# Using PHP on user self service and vault 
+# Using PHP for user self service and vault
 
 * Status: superseded
-* Deciders: ZePil0t
-* Date: around 2013
+* Deciders: ZePilOt
+* Date: around 2011
 
 ## Context and Problem Statement
 
-* Users must be able to register, confirm email, reset password
+* Users must be able to confirm their email and reset their password (the registration itself went through the
+  lobby server)
 * The vault must show maps, mods and replays in client and standalone.
 A technology stack has to be selected.
 
@@ -24,6 +25,8 @@ A technology stack has to be selected.
 ## Decision Outcome
 
 Chosen option: "PHP", there is no further reasoning documented.
+
+Superseded by ADR-0018 (website), ADR-0024 (API) and ADR-0046 (user service).
 
 ### Positive Consequences <!-- optional -->
 

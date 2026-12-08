@@ -1,4 +1,4 @@
-# Replace PyQt with asyncio in Lobby server
+# Replace Qt (PySide) with asyncio in Lobby server
 
 * Status: accepted
 * Deciders: Sheeo
@@ -6,23 +6,26 @@
 
 ## Context and Problem Statement
 
+* The lobby server was built on Qt via the PySide bindings (e.g. QTcpServer, QTimer for networking and timers).
 * The future of the Qt framework and especially its integration with Python are unknown.
-* PyQt caused a few packaging issues in the past
+* PySide caused a few packaging issues in the past
 * Python has finally its own model for handling multiple io streams: asyncio
 
 ## Decision Drivers <!-- optional -->
 
 * Asyncio is a native part of the Python ecosystem
-* PyQt is rarely used
+* Qt is rarely used for server applications
 
 ## Considered Options
 
 * Migrate to asyncio
-* Keep using PyQt
+* Keep using Qt (PySide)
 
 ## Decision Outcome
 
 Chosen option: "Migrate to asyncio", there is no further reasoning documented.
+
+See also ADR-0027 (rejected rewrite of the lobby server in Java) and ADR-0042 (replay server rewritten in Rust).
 
 ### Positive Consequences <!-- optional -->
 

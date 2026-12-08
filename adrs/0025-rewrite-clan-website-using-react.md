@@ -21,10 +21,13 @@ The current clan website uses PHP and is outdated in style, data accessing (dire
 
 Chosen option: "Migrate to React"
 
+Superseded by ADR-0033.
+
 ### Positive Consequences <!-- optional -->
 
-* This allows using more php code directly handing user login.
+* The clan app used the Java API and logged users in via OAuth instead of accessing the database directly
+* It could be developed and deployed separately from the client
 
 ### Negative Consequences <!-- optional -->
 
-* Unknown
+* One more separately deployed app, which later became unmaintained (see ADR-0033)

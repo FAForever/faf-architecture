@@ -1,8 +1,8 @@
 # Using Wordpress as website
 
 * Status: superseded
-* Deciders: ZePil0t
-* Date: around 2013
+* Deciders: ZePilOt
+* Date: around 2011
 
 ## Context and Problem Statement
 
@@ -10,7 +10,7 @@
 
 ## Decision Drivers <!-- optional -->
 
-* Wordpress is the most popular free software, basically the defacto standard.
+* Wordpress is the most popular free software, basically the de facto standard.
 
 ## Considered Options
 
@@ -20,6 +20,8 @@
 ## Decision Outcome
 
 Chosen option: "Wordpress", there is no further reasoning documented.
+
+Superseded by ADR-0018.
 
 ### Positive Consequences <!-- optional -->
 

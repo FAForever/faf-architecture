@@ -1,4 +1,4 @@
-# Use Slack as central developer chat 
+# Use Slack as central developer chat
 
 * Status: superseded
 * Deciders: Visionik, Sheeo
@@ -18,11 +18,17 @@ A tool for developer community has to be selected.
 ## Considered Options
 
 * IRC
+* Skype
+* Basecamp
 * Slack
 
 ## Decision Outcome
 
 Chosen option: "Slack", as it was the innovative disruptor that offered more capabilities than IRC.
+
+Visionik introduced Slack to the developers on 02.11.2014 and positioned it against IRC, Skype and Basecamp.
+
+Superseded by ADR-0031.
 
 ### Positive Consequences <!-- optional -->
 
