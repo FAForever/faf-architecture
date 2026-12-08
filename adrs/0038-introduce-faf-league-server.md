@@ -36,13 +36,13 @@ In June 2020 cleborys and BlackYps picked it up together and designed a matching
 
 Chosen option: "Standalone league service that consumes rating events from the lobby server via RabbitMQ", because
 it keeps the lobby server untouched apart from publishing its events, and RabbitMQ was being introduced for exactly
-this kind of consumer (see ADR-0036).
+this kind of consumer (see [ADR-0036](0036-introduce-rabbitmq-for-faf-lobby.md)).
 
 cleborys pushed the first working prototype of the Python based
 [faf-league-service](https://github.com/FAForever/faf-league-service) on 05.07.2020. BlackYps added the rating logic
 in [faf-league-service#1](https://github.com/FAForever/faf-league-service/pull/1). The service listens to rating update
 messages published by the lobby server on RabbitMQ, computes the league scores and writes them to its own database
-(see ADR-0039). On 03.09.2020 both presented the finished proposal to the developers.
+(see [ADR-0039](0039-split-up-monolithic-sql-database-schema.md)). On 03.09.2020 both presented the finished proposal to the developers.
 
 The service was added to faf-stack in [faf-stack#152](https://github.com/FAForever/faf-stack/pull/152) (merged
 02.12.2020). The data is exposed through the Java API

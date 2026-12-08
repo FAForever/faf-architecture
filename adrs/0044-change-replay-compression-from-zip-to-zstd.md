@@ -49,7 +49,7 @@ On 20.01.2021 Brutus5000 merged the Java client support in
 released [faf-aio-replayserver 1.1.0](https://github.com/FAForever/faf-aio-replayserver/releases/tag/1.1.0), which writes
 new replays in the zstd format. Release 1.1.1 raised the compression level from 10 to the maximum of 19, since replays are
 written only once and this improves the ratio by more than 15%. The Python client added support in March 2021. The new
-format went live on production with faf-aio-replayserver 1.1.2 on 29.03.2021. The Rust replay server (see ADR-0042)
+format went live on production with faf-aio-replayserver 1.1.2 on 29.03.2021. The Rust replay server (see [ADR-0042](0042-rewrite-replay-server-in-rust.md))
 writes the same format.
 
 In March 2021 all existing replays (about 14 million) were converted to the new format, freeing about 280 GB on

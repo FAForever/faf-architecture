@@ -6,7 +6,7 @@
 
 ## Context and Problem Statement
 
-All FAF services in faf-stack (see ADR-0019) wrote their logs via the Docker `json-file` logging driver, with some
+All FAF services in faf-stack (see [ADR-0019](0019-use-docker-and-docker-compose.md)) wrote their logs via the Docker `json-file` logging driver, with some
 services limiting the log file size. Logs could only be read by administrators with shell access to the server, e.g. via
 `docker logs` and piping them into `less`. There was no way to search across services, correlate logs with the metrics
 already collected in Prometheus and Grafana, or keep logs of important services for a defined time. Some services, like
@@ -40,7 +40,7 @@ Sheikah implemented it in [faf-stack#211](https://github.com/FAForever/faf-stack
 * Retention is 24 hours by default. Services labelled with `loki_retention=long` (e.g. lobby server, API, user
   service) keep their logs for 30 days.
 
-Loki was kept when FAF moved to Kubernetes (see ADR-0053): the monitoring stack in
+Loki was kept when FAF moved to Kubernetes (see [ADR-0053](0053-switch-from-docker-compose-to-k8s.md)): the monitoring stack in
 [gitops-stack](https://github.com/FAForever/gitops-stack) also contains Grafana, Prometheus-compatible metrics and Loki.
 
 ### Positive Consequences

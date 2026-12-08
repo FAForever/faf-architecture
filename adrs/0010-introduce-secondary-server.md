@@ -26,7 +26,7 @@
 
 Chosen option: "secondary server", there is no further reasoning documented.
 
-Superseded by ADR-0024.
+Superseded by [ADR-0024](0024-rewrite-python-api-with-java-api.md).
 
 ### Positive Consequences <!-- optional -->
 

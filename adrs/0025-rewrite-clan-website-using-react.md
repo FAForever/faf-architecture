@@ -21,7 +21,7 @@ The current clan website uses PHP and is outdated in style, data accessing (dire
 
 Chosen option: "Migrate to React"
 
-Superseded by ADR-0033.
+Superseded by [ADR-0033](0033-integrate-clan-app-into-main-website.md).
 
 ### Positive Consequences <!-- optional -->
 
@@ -30,4 +30,4 @@ Superseded by ADR-0033.
 
 ### Negative Consequences <!-- optional -->
 
-* One more separately deployed app, which later became unmaintained (see ADR-0033)
+* One more separately deployed app, which later became unmaintained (see [ADR-0033](0033-integrate-clan-app-into-main-website.md))

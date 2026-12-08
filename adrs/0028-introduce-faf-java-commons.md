@@ -6,7 +6,7 @@
 
 ## Context and Problem Statement
 
-With the Java API (see ADR-0024) FAF now has a second Java project next to the Java client (downlords-faf-client).
+With the Java API (see [ADR-0024](0024-rewrite-python-api-with-java-api.md)) FAF now has a second Java project next to the Java client (downlords-faf-client).
 In January 2017 map upload was implemented in the API, and the API was about to take over the deployment of featured
 mod files, which so far was a manual process on the server.
 

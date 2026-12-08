@@ -14,7 +14,7 @@ The development of the base game as well as maps and mods are explicitly exclude
 
 ## Documentation & changes
 
-We try to implement the "architecture decision record" (ADR) pattern. To explain the landscape as-is, we are currently retroactively populating the ADRs. See the subfolder `adr`.
+We try to implement the "architecture decision record" (ADR) pattern. To explain the landscape as-is, we are currently retroactively populating the ADRs. See the [ADR index](adrs/README.md).
 
 
 ## Architecture

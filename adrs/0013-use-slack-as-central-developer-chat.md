@@ -28,7 +28,7 @@ Chosen option: "Slack", as it was the innovative disruptor that offered more cap
 
 Visionik introduced Slack to the developers on 02.11.2014 and positioned it against IRC, Skype and Basecamp.
 
-Superseded by ADR-0031.
+Superseded by [ADR-0031](0031-switch-from-slack-to-zulip.md).
 
 ### Positive Consequences <!-- optional -->
 

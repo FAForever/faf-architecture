@@ -6,18 +6,18 @@
 
 ## Context and Problem Statement
 
-The lobby chat had been running on UnrealIRCd with Anope services since around 2013 (see ADR-0009). This setup had been
+The lobby chat had been running on UnrealIRCd with Anope services since around 2013 (see [ADR-0009](0009-use-unrealircd-and-anope-for-lobby-chat.md)). This setup had been
 causing issues for years:
 * Accounts were synchronized by the lobby server writing IRC passwords directly into the Anope database, as Anope has no
   API.
-* After the networking changes to protect FAF against DDoS attacks (see ADR-0052), all IRC connections came through a
+* After the networking changes to protect FAF against DDoS attacks (see [ADR-0052](0052-hide-faf-servers-behind-cloudflare.md)), all IRC connections came through a
   TCP proxy. All users showed up with the same internal IP, which Anope could not cope with. Services such as automatic
   operator rights for moderators stopped working.
 * In early October 2023 bots spammed and posted phishing links in all channels. Without working ChanServ/NickServ the
   moderators could not get it under control, so Brutus5000 shut down IRC on 05.10.2023.
 
 Brutus5000 had already looked into Ergochat in May 2023, sketching a login script that validates FAF OAuth tokens
-against Ory Hydra (see ADR-0046).
+against Ory Hydra (see [ADR-0046](0046-replace-api-as-identity-server-with-ory-hydra-and-faf-user-service.md)).
 
 ## Decision Drivers
 
@@ -59,7 +59,7 @@ With the migration of FAF to Kubernetes on 16.05.2024 Ergochat moved from faf-st
 * IRC login is tied to a valid FAF login; no more password synchronization into an IRC services database
 * Full control over which bots can connect (e.g. the QAI IRC bridge was back in November 2023)
 * Built-in history and "always-on" clients, which allow offline messages
-* Native websocket support made it possible to run IRC behind Cloudflare (see ADR-0063)
+* Native websocket support made it possible to run IRC behind Cloudflare (see [ADR-0063](0063-disable-tcp-based-irc-usage.md))
 
 ### Negative Consequences
 

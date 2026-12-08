@@ -6,7 +6,7 @@
 
 ## Context and Problem Statement
 
-Since 2016 the Java API acted as the OAuth 2.0 identity server of FAF (see ADR-0023). It was built on the Spring
+Since 2016 the Java API acted as the OAuth 2.0 identity server of FAF (see [ADR-0023](0023-introduce-oauth-login-for-clients-with-api-as-identity-server.md)). It was built on the Spring
 Security OAuth library, which had been deprecated for years and was no longer maintained. Its successor in the Spring
 ecosystem only covers OAuth clients and resource servers, but not an authorization server. Extending or fixing the
 existing custom solution (e.g. for token lifetimes, refresh tokens or token revocation) was considered risky, as

@@ -44,7 +44,7 @@ WebRTC data channels always encrypt the traffic with DTLS. For the small and fre
 significant bandwidth overhead, which was the last open issue of the C++ adapter in autumn 2018. The adapter never
 went into production use.
 
-Superseded by ADR-0030.
+Superseded by [ADR-0030](0030-rewrite-ice-adapter-in-java.md).
 
 ### Positive Consequences <!-- optional -->
 

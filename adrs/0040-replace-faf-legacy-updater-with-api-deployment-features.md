@@ -7,10 +7,10 @@
 ## Context and Problem Statement
 
 The [legacy-updater](https://github.com/FAForever/legacy-updater) is the patching service from the early days of FAF
-(see ADR-0011). It is a Python TCP server built on PySide (Qt 4) that tells the client which featured mod and game files
+(see [ADR-0011](0011-use-python-and-xdelta3-for-creating-a-patching-service.md)). It is a Python TCP server built on PySide (Qt 4) that tells the client which featured mod and game files
 to download and creates binary deltas with xdelta3. It ran as `faf-legacy-updater` container in faf-stack.
 
-Since 2017 the Java API (see ADR-0024) took over the deployment side: it checks out a featured mod's Git repository,
+Since 2017 the Java API (see [ADR-0024](0024-rewrite-python-api-with-java-api.md)) took over the deployment side: it checks out a featured mod's Git repository,
 builds the files and writes them into the featured mod file tables
 ([faf-java-api#47](https://github.com/FAForever/faf-java-api/pull/47),
 [faf-java-api#128](https://github.com/FAForever/faf-java-api/pull/128)), and it exposes the files of a featured mod
@@ -24,7 +24,7 @@ base image.
 
 * An outdated, unmaintained network service is a security risk (an image scan reported around 1100 vulnerabilities)
 * Delta patching never delivered the promised savings: most game files are zips, so the xdelta patches were often
-  bigger than the files themselves (see also ADR-0026), while taking a lot of disk space on the server
+  bigger than the files themselves (see also [ADR-0026](0026-delta-patching-with-bireus.md)), while taking a lot of disk space on the server
 * The API already provides everything needed to deploy and download featured mod files
 * Every service in faf-stack costs maintenance effort of the few server admins
 

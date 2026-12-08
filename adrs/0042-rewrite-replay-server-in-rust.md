@@ -62,4 +62,4 @@ production since November 2022, and faf-aio-replayserver was archived in 2023.
 * Rust is a new language in the FAF stack with very few people able to maintain it
 * Long period (about two years) in which two replay server implementations existed in parallel; the switch to production
   was delayed several times and the first attempt lost replays
-* Fixes and features (e.g. zstd compression, see ADR-0044) had to be implemented in both servers during the transition
+* Fixes and features (e.g. zstd compression, see [ADR-0044](0044-change-replay-compression-from-zip-to-zstd.md)) had to be implemented in both servers during the transition

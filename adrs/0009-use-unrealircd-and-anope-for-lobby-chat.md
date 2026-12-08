@@ -23,7 +23,7 @@
 
 Chosen option: "UnrealIRCd with Anope", there is no further reasoning documented.
 
-Superseded by ADR-0057. See also ADR-0063.
+Superseded by [ADR-0057](0057-switch-from-unrealircd-anope-to-ergochat.md). See also [ADR-0063](0063-disable-tcp-based-irc-usage.md).
 
 ### Positive Consequences <!-- optional -->
 

@@ -26,7 +26,7 @@ A technology stack has to be selected.
 
 Chosen option: "PHP", there is no further reasoning documented.
 
-Superseded by ADR-0018 (website), ADR-0024 (API) and ADR-0046 (user service).
+Superseded by [ADR-0018](0018-introduce-new-express-js-website.md) (website), [ADR-0024](0024-rewrite-python-api-with-java-api.md) (API) and [ADR-0046](0046-replace-api-as-identity-server-with-ory-hydra-and-faf-user-service.md) (user service).
 
 ### Positive Consequences <!-- optional -->
 

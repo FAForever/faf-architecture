@@ -22,7 +22,7 @@
 
 Chosen option: "MySQL", there is no further reasoning documented.
 
-See also ADR-0021 (Flyway), ADR-0039 (schema split) and ADR-0043 (MariaDB).
+See also [ADR-0021](0021-use-flyway-for-database-schema-management.md) (Flyway), [ADR-0039](0039-split-up-monolithic-sql-database-schema.md) (schema split) and [ADR-0043](0043-migrate-from-mysql-5-7-to-mariadb.md) (MariaDB).
 
 ### Positive Consequences <!-- optional -->
 

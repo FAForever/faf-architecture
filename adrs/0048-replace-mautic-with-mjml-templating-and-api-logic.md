@@ -50,7 +50,7 @@ makes it possible to design HTML emails without deep knowledge of email client q
   integration from the API; the welcome email is now sent by the API itself after account activation.
 * [faf-stack#201](https://github.com/FAForever/faf-stack/pull/201) (merged 19.02.2022) removed Mautic from faf-stack.
 
-Emails continued to be delivered via the self-hosted Postal mail server (see ADR-0051 for its later replacement).
+Emails continued to be delivered via the self-hosted Postal mail server (see [ADR-0051](0051-replace-postal-with-mailjet.md) for its later replacement).
 
 ### Positive Consequences
 

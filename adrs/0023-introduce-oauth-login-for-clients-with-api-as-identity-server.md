@@ -8,8 +8,8 @@
 
 The FAF client so far used the lobby server protocol for authentication. This does not scale for (web-)apps outside the client and also hinders adding personalized features / authorization features to the API.
 
-The Python API (see ADR-0017) already acted as an OAuth 2.0 provider since 10.04.2015; the website and the voting app
-(see ADR-0022) used it in November 2016. With the move to the Java API (see ADR-0024) the question was where the
+The Python API (see [ADR-0017](0017-introduce-python-based-api.md)) already acted as an OAuth 2.0 provider since 10.04.2015; the website and the voting app
+(see [ADR-0022](0022-introduce-voting-app-using-python.md)) used it in November 2016. With the move to the Java API (see [ADR-0024](0024-rewrite-python-api-with-java-api.md)) the question was where the
 identity server should live in the future.
 
 Therefore we want to use the OAuth 2.0 security standard for the api login of the clients as well, with the identity
@@ -33,7 +33,7 @@ Chosen option: "Add OAuth identity server to the (Java) API"
 The OAuth requirements were collected on 20.12.2016, and the first prototype of the Java API already contained OAuth
 (via Spring Security OAuth2) on 23.12.2016.
 
-Superseded by ADR-0046.
+Superseded by [ADR-0046](0046-replace-api-as-identity-server-with-ory-hydra-and-faf-user-service.md).
 
 ### Positive Consequences <!-- optional -->
 

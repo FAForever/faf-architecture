@@ -6,7 +6,7 @@
 
 ## Context and Problem Statement
 
-FAF has been running a phpBB3 forum on forums.faforever.com since ADR-0005. By 2020 the installation was a phpBB 3.0.9
+FAF has been running a phpBB3 forum on forums.faforever.com since [ADR-0005](0005-use-phpbb3-as-forum.md). By 2020 the installation was a phpBB 3.0.9
 from around 2011 that had never been updated. Features such as the like-system and the "solved" marker in the help
 forum had been added by manually editing the PHP code and running SQL against the database, without version control
 or documentation. Former admins had also fiddled with the database directly. As a result an upgrade to phpBB 3.1/3.2
@@ -64,7 +64,7 @@ Implementation:
   category structure, theme and plugins.
 * The new forum went live on forum.faforever.com on 11.08.2020 with a reduced category structure. The old content was
   not migrated (old structure, unverified accounts and outdated content were not wanted); the phpBB forum was to be
-  made read-only and archived (see ADR-0045).
+  made read-only and archived (see [ADR-0045](0045-archive-phpbb3-forum-as-static-html.md)).
 
 ### Positive Consequences
 

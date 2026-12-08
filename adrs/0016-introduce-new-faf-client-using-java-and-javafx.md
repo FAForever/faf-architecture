@@ -6,7 +6,7 @@
 
 ## Context and Problem Statement
 
-The FAF client was written in Python with PyQt (see ADR-0002). In early 2015, after FAF was open sourced, the codebase
+The FAF client was written in Python with PyQt (see [ADR-0002](0002-client-using-python-with-pyqt.md)). In early 2015, after FAF was open sourced, the codebase
 had a reputation for poor code quality, the UI looked dated and was hard to change, and only a handful of developers
 were working on the whole stack (lobby server, client, patcher). The few contributors were busy fixing the server,
 so client work had low priority.
@@ -48,7 +48,7 @@ The Java client was developed as an alternative ("Downlord's FAF client") next t
 * Promoted from alpha to beta on the website in 05.2018 ([website#138](https://github.com/FAForever/website/issues/138))
 
 Over time new features were only implemented in the Java client, most importantly the usage of the Java API (see
-ADR-0024) with OAuth login (see ADR-0023), while the Python client still relied on legacy services (legacy updater,
+[ADR-0024](0024-rewrite-python-api-with-java-api.md)) with OAuth login (see [ADR-0023](0023-introduce-oauth-login-for-clients-with-api-as-identity-server.md)), while the Python client still relied on legacy services (legacy updater,
 legacy secondary server) and had no active maintainer anymore.
 
 On 02.01.2019 the DevOps councilors (Downlord and Brutus5000) decided, as discussed in the previous developer
@@ -57,17 +57,17 @@ Python client was still downloadable as "legacy client". Rackover replaced the d
 latest Java client release in [website#180](https://github.com/FAForever/website/pull/180) (03.01.2019) and removed the
 remaining legacy client link on 20.04.2019. Version 1.0.0 of the Java client was released on 16.10.2019.
 
-The Python client was not discontinued, though. It is still maintained by community developers as an alternative client
-(e.g. migrated to PyQt6 in [client#1135](https://github.com/FAForever/client/pull/1135) in 2024, with regular releases
-in 2025/2026). Therefore ADR-0002 remains valid for the Python client, but it is no longer the official client.
+With this the Java client replaced the Python client (see [ADR-0002](0002-client-using-python-with-pyqt.md)). The
+Python client lives on as a community-maintained alternative client (e.g. migrated to PyQt6 in
+[client#1135](https://github.com/FAForever/client/pull/1135) in 2024, with regular releases in 2025/2026).
 
 ### Positive Consequences
 
 * A client with a modern UI and a codebase that attracted new Java developers (e.g. for the moderator client, the Java
-  API and the Java ICE adapter, see ADR-0030)
+  API and the Java ICE adapter, see [ADR-0030](0030-rewrite-ice-adapter-in-java.md))
 * New backend features (Java API, OAuth, new update mechanisms) could be rolled out without waiting for the Python
   client
-* Legacy services only needed by the Python client could be shut down later (e.g. ADR-0040)
+* Legacy services only needed by the Python client could be shut down later (e.g. [ADR-0040](0040-replace-faf-legacy-updater-with-api-deployment-features.md))
 
 ### Negative Consequences
 

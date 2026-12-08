@@ -6,7 +6,7 @@
 
 ## Context and Problem Statement
 
-Slack was the central developer chat of FAF since 2014 (see ADR-0013). Its paid plan was sponsored by Visionik, who
+Slack was the central developer chat of FAF since 2014 (see [ADR-0013](0013-use-slack-as-central-developer-chat.md)). Its paid plan was sponsored by Visionik, who
 downgraded the workspace to the free plan on 22.10.2017 because of the running costs (around 350 USD per month).
 
 With the free plan only the most recent 10,000 messages of the whole workspace remained visible. Since FAF had a very

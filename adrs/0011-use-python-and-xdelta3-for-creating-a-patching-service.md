@@ -25,7 +25,7 @@
 
 Chosen option: "Python and Xdelta3", there is no further reasoning documented. It replaced bsdiff.
 
-Superseded by ADR-0040. See also ADR-0026 (BiReUS).
+Superseded by [ADR-0040](0040-replace-faf-legacy-updater-with-api-deployment-features.md). See also [ADR-0026](0026-delta-patching-with-bireus.md) (BiReUS).
 
 ### Positive Consequences <!-- optional -->
 

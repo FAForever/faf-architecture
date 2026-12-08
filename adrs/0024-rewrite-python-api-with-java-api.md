@@ -8,7 +8,7 @@
 
 The FAF client wants to add a lot of features for which it needs to access data from the database. 
 Moderator tools also need access to data, but parts of them are private and must not be publicly accessible.
-Writing dedicated code for each data request along with permissions, test etc. in the existing (Python) api (see ADR-0017) is a very time consuming and error-prone process.
+Writing dedicated code for each data request along with permissions, test etc. in the existing (Python) api (see [ADR-0017](0017-introduce-python-based-api.md)) is a very time consuming and error-prone process.
 
 The Java API builds on top of a library called Elide which allows to expose the existing database model to the open for read and write, while fine grained access control and validations can be hooked in where necessary.
 As Elide was the only library found capable of doing this, we plan to migrate all remaining API features from the Python API to the Java API as well and entirely replace the Python API.

@@ -7,7 +7,7 @@
 ## Context and Problem Statement
 
 The lobby server speaks a custom protocol over plain TCP (port 8001 for QDataStream, port 8002 for UTF-8 JSON). To hide
-the IP of the main server (see ADR-0052), these ports (and other TCP services like IRC and the replay server) were
+the IP of the main server (see [ADR-0052](0052-hide-faf-servers-behind-cloudflare.md)), these ports (and other TCP services like IRC and the replay server) were
 exposed through a Hetzner cloud load balancer, which passed the original client IP on via the PROXY protocol. All HTTP
 based services were already proxied and protected by Cloudflare.
 
@@ -15,7 +15,7 @@ FAF had been the target of DDoS attacks for about a year. In early October 2023 
 (Hetzner sent an attack notice on 08.10.2023) and the API, which made it impossible for players to log in and play.
 Options to protect raw TCP were limited:
 * Cloudflare only proxies arbitrary TCP traffic with its enterprise offering (Spectrum).
-* Traefik, the reverse proxy in use (see ADR-0032), does not offer rate limiting for TCP.
+* Traefik, the reverse proxy in use (see [ADR-0032](0032-switch-from-nginx-reverse-proxy-to-traefik.md)), does not offer rate limiting for TCP.
 
 ## Decision Drivers
 
@@ -55,7 +55,7 @@ With the migration to Kubernetes in May 2024 the bridge was moved to gitops-stac
 
 * The lobby is only reachable through Cloudflare; the TCP lobby port is no longer exposed
 * No changes to the lobby server or its protocol were needed
-* The same pattern was applied to IRC (see ADR-0063)
+* The same pattern was applied to IRC (see [ADR-0063](0063-disable-tcp-based-irc-usage.md))
 
 ### Negative Consequences
 

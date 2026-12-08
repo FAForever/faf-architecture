@@ -6,9 +6,9 @@
 
 ## Context and Problem Statement
 
-The FAF lobby chat is IRC (see ADR-0009, replaced by Ergochat in ADR-0057). IRC was reachable on the plain TCP ports
+The FAF lobby chat is IRC (see [ADR-0009](0009-use-unrealircd-and-anope-for-lobby-chat.md), replaced by Ergochat in [ADR-0057](0057-switch-from-unrealircd-anope-to-ergochat.md)). IRC was reachable on the plain TCP ports
 6667 (plaintext) and 6697 (TLS), exposed through a load balancer. During the DDoS attacks in October 2023 the lobby
-connection was moved behind Cloudflare by tunneling it through websockets (see ADR-0058). IRC stayed on TCP, because the
+connection was moved behind Cloudflare by tunneling it through websockets (see [ADR-0058](0058-tunnel-lobby-server-tcp-traffic-through-websockets.md)). IRC stayed on TCP, because the
 IRC library of the FAF client (Kitteh IRC client) did not support websockets, although Ergochat does. This left the IRC
 TCP ports as an attack surface that Cloudflare does not protect.
 

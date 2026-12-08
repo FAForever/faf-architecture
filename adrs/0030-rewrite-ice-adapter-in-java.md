@@ -6,7 +6,7 @@
 
 ## Context and Problem Statement
 
-FAF decided in 2016 to connect players via ICE using a separate ICE adapter process (see ADR-0020). By mid 2018 muellni
+FAF decided in 2016 to connect players via ICE using a separate ICE adapter process (see [ADR-0020](0020-introduce-ice-adapter.md)). By mid 2018 muellni
 had written three implementations of that adapter (C++ with libnice, Node.js with WebRTC, C++ with libwebrtc), but none
 of them had reached production:
 * Rare bugs remained that caused a high CPU load and a high ping.
@@ -21,7 +21,7 @@ of them had reached production:
 
 * Bandwidth: many players have slow internet connections, and relayed traffic has to go through FAF's TURN servers
 * The connection logic must be debuggable and testable by the current developers
-* ICE is required for further plans (e.g. the Java lobby server only supported ICE, see ADR-0027)
+* ICE is required for further plans (e.g. the Java lobby server only supported ICE, see [ADR-0027](0027-rewrite-lobby-server-in-java.md))
 * Stay compatible with the existing JSON-RPC interface between FAF client and ICE adapter
 
 ## Considered Options
@@ -49,7 +49,7 @@ adapter. The code moved to the new [java-ice-adapter](https://github.com/FAForev
 10.10.2018, v1.0.0 was released on 11.10.2018 and the C++ repository was marked as deprecated. ICE went into
 production with the Java adapter on 20.04.2019, together with the Java client.
 
-Later rewrites: ADR-0054 (Kotlin, rejected) and ADR-0064 (Go).
+Later rewrites: [ADR-0054](0054-rewrite-ice-adapter-in-kotlin.md) (Kotlin, rejected) and [ADR-0064](0064-rewrite-ice-adapter-in-go.md) (Go).
 
 ### Positive Consequences
 

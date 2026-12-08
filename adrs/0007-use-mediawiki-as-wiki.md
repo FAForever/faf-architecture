@@ -21,7 +21,7 @@
 
 Chosen option: "Mediawiki", there is no further reasoning documented.
 
-Superseded by ADR-0047.
+Superseded by [ADR-0047](0047-switch-from-mediawiki-to-wikijs.md).
 
 ### Positive Consequences <!-- optional -->
 

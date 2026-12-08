@@ -7,7 +7,7 @@
 ## Context and Problem Statement
 
 All FAF applications (lobby server, Java API, website, replay server, moderator client and others) share a single
-MySQL schema `faf` (see ADR-0004), managed in the central `db` repository with Flyway (see ADR-0021). Every service
+MySQL schema `faf` (see [ADR-0004](0004-mysql-as-database.md)), managed in the central `db` repository with Flyway (see [ADR-0021](0021-use-flyway-for-database-schema-management.md)). Every service
 depending on this schema makes changes to it harder: a migration has to be coordinated with all consumers, tables are
 added without cleaning up unused ones (e.g. the `league_*` and `ladder_division_*` leftovers), and the `db` repository
 only exists as a separate repository because the schema is shared by multiple applications.
@@ -15,7 +15,7 @@ only exists as a separate repository because the schema is shared by multiple ap
 Third-party applications (WordPress, phpBB, Mautic, Postal) already had their own databases on the MySQL instance, but
 FAF's own services did not.
 
-With the new league service (see ADR-0038) another service was about to add its tables to the core schema.
+With the new league service (see [ADR-0038](0038-introduce-faf-league-server.md)) another service was about to add its tables to the core schema.
 
 ## Decision Drivers
 

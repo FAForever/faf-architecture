@@ -28,4 +28,4 @@ Chosen option: "Use Python"
 Softly wrote the voting app (Softvote) in November 2016. It used the API only for the OAuth login; the votes themselves
 were stored in Softvote's own database.
 
-Superseded by ADR-0029.
+Superseded by [ADR-0029](0029-replace-softvote-with-voting-in-java-api.md).

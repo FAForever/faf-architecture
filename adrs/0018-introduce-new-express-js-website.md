@@ -32,7 +32,7 @@ The new website went through several stages before it reached this state:
   ([website#34](https://github.com/FAForever/website/pull/34),
   [website#33](https://github.com/FAForever/website/pull/33), merged in August 2016). Visionik had pushed for Wordpress.
 
-See also ADR-0006 (Wordpress website) and ADR-0033 (clan app integrated into this website).
+See also [ADR-0006](0006-use-wordpress-as-website.md) (Wordpress website) and [ADR-0033](0033-integrate-clan-app-into-main-website.md) (clan app integrated into this website).
 
 ### Positive Consequences <!-- optional -->
 

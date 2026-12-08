@@ -6,11 +6,11 @@
 
 ## Context and Problem Statement
 
-Grafana has been FAF's dashboard for metrics (and since ADR-0050 also logs). In the Docker Compose based faf-stack it
+Grafana has been FAF's dashboard for metrics (and since [ADR-0050](0050-introduce-loki-and-promtail-for-log-management.md) also logs). In the Docker Compose based faf-stack it
 used local Grafana user accounts that were created manually on request. Access was invite-only, partly because too
 many people opening dashboards during incidents overloaded Prometheus.
 
-With the move to Kubernetes (see ADR-0053) a new Grafana instance was set up in the
+With the move to Kubernetes (see [ADR-0053](0053-switch-from-docker-compose-to-k8s.md)) a new Grafana instance was set up in the
 [gitops-stack](https://github.com/FAForever/gitops-stack) monitoring stack. For months the developers had no usable
 Grafana: scraping of the services did not work yet, and the old user accounts were not migrated. In January 2025 the
 game team needed the lobby server metrics to evaluate a matchmaker change. Brutus5000 fixed the scraping on 14.01.2025
@@ -27,7 +27,7 @@ and then needed a way to give people access again, without having the old users 
 ## Considered Options
 
 * GitHub SSO with role mapping from GitHub teams
-* FAF login via Ory Hydra (OpenID Connect, see ADR-0046)
+* FAF login via Ory Hydra (OpenID Connect, see [ADR-0046](0046-replace-api-as-identity-server-with-ory-hydra-and-faf-user-service.md))
 * Local Grafana user accounts
 
 ## Decision Outcome

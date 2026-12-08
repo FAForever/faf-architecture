@@ -24,7 +24,7 @@
 
 Chosen option: "Mumble". While TeamSpeak is technically superior, its licensing makes it a no-go.
 
-Superseded by ADR-0034.
+Superseded by [ADR-0034](0034-remove-mumble-voice-chat.md).
 
 ### Positive Consequences <!-- optional -->
 
@@ -35,4 +35,4 @@ Superseded by ADR-0034.
 ### Negative Consequences <!-- optional -->
 
 * Players have to install and run Mumble as an additional application
-* One more service to host and maintain (the client integration was removed on 24.03.2017, see ADR-0034)
+* One more service to host and maintain (the client integration was removed on 24.03.2017, see [ADR-0034](0034-remove-mumble-voice-chat.md))

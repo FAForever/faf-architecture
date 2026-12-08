@@ -6,7 +6,7 @@
 
 ## Context and Problem Statement
 
-Since February 2018 FAF sent its emails (account activation, password reset, welcome mails, see ADR-0048) through a
+Since February 2018 FAF sent its emails (account activation, password reset, welcome mails, see [ADR-0048](0048-replace-mautic-with-mjml-templating-and-api-logic.md)) through a
 self-hosted [Postal](https://github.com/postalserver/postal) mail server running in faf-stack. Operating an own mail
 server caused recurring problems:
 * Microsoft (Outlook, Hotmail, Live) repeatedly classified FAF mails as spam. SPF and DKIM checks failed for Outlook

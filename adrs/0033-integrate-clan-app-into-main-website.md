@@ -7,11 +7,11 @@
 ## Context and Problem Statement
 
 Clan management (creating clans, inviting and kicking members, transferring leadership) was done in a separate React
-clan app (see ADR-0025) running on clans.faforever.com as its own container in faf-stack. By 2019 the app was in a bad
+clan app (see [ADR-0025](0025-rewrite-clan-website-using-react.md)) running on clans.faforever.com as its own container in faf-stack. By 2019 the app was in a bad
 state: it was broken in several places, nobody was actively maintaining it, and even the deployed image version was
 unclear (production was running a `dragonfire/clans` image instead of the `faforever/clans` one).
 
-The main website (see ADR-0018) on the other hand already had a user login and was actively developed.
+The main website (see [ADR-0018](0018-introduce-new-express-js-website.md)) on the other hand already had a user login and was actively developed.
 
 ## Decision Drivers
 

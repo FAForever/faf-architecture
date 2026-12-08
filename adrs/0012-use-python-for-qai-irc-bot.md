@@ -23,4 +23,4 @@
 
 Chosen option: "Python", there is no further reasoning documented.
 
-Superseded by ADR-0041.
+Superseded by [ADR-0041](0041-rewrite-qai-in-csharp.md).

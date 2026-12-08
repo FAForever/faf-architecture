@@ -39,7 +39,7 @@ client in October 2017.
 On 13.07.2019 Brutus5000 closed [faf-java-api#148](https://github.com/FAForever/faf-java-api/issues/148), which
 effectively rejected BiReUS. The BiReUS implementation was dropped from the Java client on 05.01.2020
 ([downlords-faf-client#1543](https://github.com/FAForever/downlords-faf-client/pull/1543)). Game patch deployment was
-later moved to the deployment features of the API (see ADR-0040).
+later moved to the deployment features of the API (see [ADR-0040](0040-replace-faf-legacy-updater-with-api-deployment-features.md)).
 
 Reasons:
 

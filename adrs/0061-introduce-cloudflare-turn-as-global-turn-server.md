@@ -6,12 +6,12 @@
 
 ## Context and Problem Statement
 
-Since November 2023 FAF used Xirsys as managed global TURN provider (see ADR-0060), brokered by the FAF icebreaker (see
-ADR-0059). The Xirsys plan cost about 40-45 USD per month for 50 GB of relayed traffic and 0.50 USD per additional GB.
+Since November 2023 FAF used Xirsys as managed global TURN provider (see [ADR-0060](0060-introduce-xirsys-as-global-turn-server.md)), brokered by the FAF icebreaker (see
+[ADR-0059](0059-introduce-faf-icebreaker.md)). The Xirsys plan cost about 40-45 USD per month for 50 GB of relayed traffic and 0.50 USD per additional GB.
 
 In 2024 Cloudflare released a TURN service as part of Cloudflare Calls (in beta at that time). It runs on Cloudflare's
 anycast network and costs 0.05 USD per GB of egress, with the first 1,000 GB per month free and ingress always free,
-i.e. a tenth of the Xirsys price. FAF already used Cloudflare for its websites and its DDoS protection (see ADR-0052).
+i.e. a tenth of the Xirsys price. FAF already used Cloudflare for its websites and its DDoS protection (see [ADR-0052](0052-hide-faf-servers-behind-cloudflare.md)).
 
 ## Decision Drivers
 
@@ -52,7 +52,7 @@ production configuration.
 
 * The traffic produced with the ice4j-based ICE adapter was not sustainable on Cloudflare, so it could not be used in
   production. Making third-party TURN providers like Cloudflare usable was one of the reasons for the new ICE adapter
-  (see ADR-0064).
+  (see [ADR-0064](0064-rewrite-ice-adapter-in-go.md)).
 * Cancelling Xirsys before Cloudflare proved itself left FAF without a managed TURN provider until Xirsys was enabled
   again in February and March 2025
 * No TCP relaying for players whose networks block UDP

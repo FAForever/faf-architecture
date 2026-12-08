@@ -29,7 +29,7 @@ Chosen option: "Add new application using Python with flask"
 Django was planned first (31.03.2015). On 01.04.2015 the developers went with flask instead, as Eximius had already
 written code with flask and it was considered more lightweight and flexible.
 
-Superseded by ADR-0024.
+Superseded by [ADR-0024](0024-rewrite-python-api-with-java-api.md).
 
 ### Positive Consequences <!-- optional -->
 

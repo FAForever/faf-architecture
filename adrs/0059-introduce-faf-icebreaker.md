@@ -6,16 +6,16 @@
 
 ## Context and Problem Statement
 
-The ICE adapter (see ADR-0020 and ADR-0030) needs STUN and TURN servers to establish connections between
+The ICE adapter (see [ADR-0020](0020-introduce-ice-adapter.md) and [ADR-0030](0030-rewrite-ice-adapter-in-java.md)) needs STUN and TURN servers to establish connections between
 players. Until 2023 FAF operated its own coturn servers and the lobby server brokered them: it handed out the list of
 coturn servers with credentials to the clients.
 
 In October 2023 FAF was hit by DDoS attacks that also targeted the coturn servers, so games with more players could
-often not be started. On 27.10.2023 Brutus5000 proposed using the managed TURN provider Xirsys (see ADR-0060). Xirsys
+often not be started. On 27.10.2023 Brutus5000 proposed using the managed TURN provider Xirsys (see [ADR-0060](0060-introduce-xirsys-as-global-turn-server.md)). Xirsys
 works with "channels" that have their own credentials and must be created via a REST API, ideally one per game, and be
 deleted once the game is over. Using a single global secret instead would have opened another attack vector.
 
-The lobby server had no way to do this: it only published game results via RabbitMQ (see ADR-0036), but no events about
+The lobby server had no way to do this: it only published game results via RabbitMQ (see [ADR-0036](0036-introduce-rabbitmq-for-faf-lobby.md)), but no events about
 lobbies being opened or closed.
 
 ## Decision Drivers
@@ -38,7 +38,7 @@ Chosen option: "A dedicated service that brokers ICE servers"
 Brutus5000 created [faf-icebreaker](https://github.com/FAForever/faf-icebreaker) in the night to 28.10.2023 as a
 Kotlin/Quarkus application and deployed it on the same night to production
 ([gitops-stack@153cbf3](https://github.com/FAForever/gitops-stack/commit/153cbf3def)). It
-* authenticates users via their OAuth access token from Ory Hydra (see ADR-0046),
+* authenticates users via their OAuth access token from Ory Hydra (see [ADR-0046](0046-replace-api-as-identity-server-with-ory-hydra-and-faf-user-service.md)),
 * creates a session per game and returns the list of ICE servers with session credentials, both for the self-hosted
   coturn servers and dynamically for Xirsys,
 * cleans up expired sessions on a schedule.
@@ -51,9 +51,9 @@ with client 2023.11.0), and the coturn brokering was removed from the lobby serv
 The icebreaker was extended later:
 * Self-signed, long-lived session tokens (December 2023)
 * Signalling: ICE candidates can be exchanged via REST POST and a server-sent events stream, routed over RabbitMQ to
-  allow running multiple instances (January 2024). This is used by the newer ICE adapters (see ADR-0054 and ADR-0064).
+  allow running multiple instances (January 2024). This is used by the newer ICE adapters (see [ADR-0054](0054-rewrite-ice-adapter-in-kotlin.md) and [ADR-0064](0064-rewrite-ice-adapter-in-go.md)).
 * Selection of the closest Xirsys region based on the users geolocation (July 2024)
-* Cloudflare as an additional TURN provider (November 2024, see ADR-0061)
+* Cloudflare as an additional TURN provider (November 2024, see [ADR-0061](0061-introduce-cloudflare-turn-as-global-turn-server.md))
 * Dynamic whitelisting of client IPs in the Hetzner firewall in front of the self-hosted TURN servers
   ([faf-icebreaker#147](https://github.com/FAForever/faf-icebreaker/pull/147), April 2026)
 

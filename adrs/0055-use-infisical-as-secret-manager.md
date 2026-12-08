@@ -6,12 +6,12 @@
 
 ## Context and Problem Statement
 
-In faf-stack (see ADR-0019) secrets such as database passwords and OAuth client secrets lived in environment and
+In faf-stack (see [ADR-0019](0019-use-docker-and-docker-compose.md)) secrets such as database passwords and OAuth client secrets lived in environment and
 configuration files directly on the server. They were not versioned, could only be changed by people with SSH access,
 and their real state was not visible to anyone else.
 
-With the move to Kubernetes (see ADR-0053) all configuration is described in the public
-[gitops-stack](https://github.com/FAForever/gitops-stack) repository and deployed via GitOps (see ADR-0056). Secrets
+With the move to Kubernetes (see [ADR-0053](0053-switch-from-docker-compose-to-k8s.md)) all configuration is described in the public
+[gitops-stack](https://github.com/FAForever/gitops-stack) repository and deployed via GitOps (see [ADR-0056](0056-introduce-argocd-for-gitops-management.md)). Secrets
 must not be committed to this repository, but still need to end up as Kubernetes secrets mounted into the pods.
 
 ## Decision Drivers

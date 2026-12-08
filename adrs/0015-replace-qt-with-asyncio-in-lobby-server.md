@@ -25,7 +25,7 @@
 
 Chosen option: "Migrate to asyncio", there is no further reasoning documented.
 
-See also ADR-0027 (rejected rewrite of the lobby server in Java) and ADR-0042 (replay server rewritten in Rust).
+See also [ADR-0027](0027-rewrite-lobby-server-in-java.md) (rejected rewrite of the lobby server in Java) and [ADR-0042](0042-rewrite-replay-server-in-rust.md) (replay server rewritten in Rust).
 
 ### Positive Consequences <!-- optional -->
 

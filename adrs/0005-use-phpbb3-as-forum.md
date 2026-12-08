@@ -21,7 +21,7 @@
 
 Chosen option: "phpBB3", there is no further reasoning documented.
 
-Superseded by ADR-0037 (NodeBB). See also ADR-0045 (static archive).
+Superseded by [ADR-0037](0037-switch-from-phpbb3-to-nodebb.md) (NodeBB). See also [ADR-0045](0045-archive-phpbb3-forum-as-static-html.md) (static archive).
 
 ### Positive Consequences <!-- optional -->
 

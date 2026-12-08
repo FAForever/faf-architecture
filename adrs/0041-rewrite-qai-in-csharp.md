@@ -6,7 +6,7 @@
 
 ## Context and Problem Statement
 
-FAF runs two chat bots: [QAI](https://github.com/FAForever/QAI), the Python IRC bot in the client chat (see ADR-0012),
+FAF runs two chat bots: [QAI](https://github.com/FAForever/QAI), the Python IRC bot in the client chat (see [ADR-0012](0012-use-python-for-qai-irc-bot.md)),
 and [Dostya](https://github.com/FAForever/Dostya), a JavaScript Discord bot. Both serve similar purposes for different
 audiences.
 

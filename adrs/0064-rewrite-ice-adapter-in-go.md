@@ -6,12 +6,12 @@
 
 ## Context and Problem Statement
 
-The Java ICE adapter (see ADR-0030) and its Kotlin rewrite (see ADR-0054) are both built on ice4j. Several problems
+The Java ICE adapter (see [ADR-0030](0030-rewrite-ice-adapter-in-java.md)) and its Kotlin rewrite (see [ADR-0054](0054-rewrite-ice-adapter-in-kotlin.md)) are both built on ice4j. Several problems
 were traced back to it:
 * Reconnects after connection losses often failed, and ice4j eliminated candidates after failed connection attempts.
 * While the coturn servers were under DDoS, ice4j silently lacked the server-reflexive candidates instead of reporting
   an error.
-* With the managed TURN providers Xirsys and Cloudflare (see ADR-0060 and ADR-0061) the ratio of TURN to STUN sessions
+* With the managed TURN providers Xirsys and Cloudflare (see [ADR-0060](0060-introduce-xirsys-as-global-turn-server.md) and [ADR-0061](0061-introduce-cloudflare-turn-as-global-turn-server.md)) the ratio of TURN to STUN sessions
   was far below normal, and Cloudflare reported unexplainably high traffic.
 
 In February 2025 FAF was hit by another DDoS wave that overloaded the self-hosted coturn servers. Protecting
@@ -41,14 +41,14 @@ Chosen option: "Rewrite the ICE adapter in Go based on Pion"
 The choice of Go was a consequence of choosing Pion, not a preference for the language. Brutus5000 created
 [faf-pioneer](https://github.com/FAForever/faf-pioneer) on 25.02.2025 and introduced it to the other developers on
 28.02.2025, initially as an experiment. It
-* uses the FAF icebreaker (see ADR-0059) for session tokens, ICE servers and the exchange of ICE candidates,
+* uses the FAF icebreaker (see [ADR-0059](0059-introduce-faf-icebreaker.md)) for session tokens, ICE servers and the exchange of ICE candidates,
 * proxies the GPGNet messages between game and FAF client and the game's UDP traffic to the peers,
 * sends its logs to a central log sink, which the old adapters lacked.
 
 The first version used WebRTC data channels. Draiget joined the development and got games working over the internet
 in March 2025 ([faf-pioneer#14](https://github.com/FAForever/faf-pioneer/pull/14),
 [faf-pioneer#15](https://github.com/FAForever/faf-pioneer/pull/15)). In April 2025 Geosearchef reminded that the
-mandatory DTLS encryption of WebRTC data channels was the reason the original C++ adapter was dropped (see ADR-0020),
+mandatory DTLS encryption of WebRTC data channels was the reason the original C++ adapter was dropped (see [ADR-0020](0020-introduce-ice-adapter.md)),
 since it doubles the packet size of the small game packets. Brutus5000 accepted that trade-off in favour of working
 connectivity via third-party TURN. FAF client beta builds with the new adapter followed from May 2025. In
 [faf-pioneer#44](https://github.com/FAForever/faf-pioneer/pull/44) (merged 05.12.2026) the adapter moved from WebRTC

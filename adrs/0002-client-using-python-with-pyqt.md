@@ -24,7 +24,7 @@ A technology stack has to be decided.
 
 Chosen option: "Python", there is no further reasoning documented.
 
-See also ADR-0016 (Java client).
+Superseded by [ADR-0016](0016-introduce-new-faf-client-using-java-and-javafx.md) (Java client).
 
 ### Positive Consequences <!-- optional -->
 

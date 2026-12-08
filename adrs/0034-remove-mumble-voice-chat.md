@@ -6,7 +6,7 @@
 
 ## Context and Problem Statement
 
-FAF has been running a Mumble (murmur) voice server since ADR-0008. The Python client once had a Mumble integration
+FAF has been running a Mumble (murmur) voice server since [ADR-0008](0008-introduce-mumble-as-voice-chat.md). The Python client once had a Mumble integration
 that moved team members into the same channel, but that integration was gone and the Mumble server wasn't used much.
 In the meantime the community moved its voice communication to Discord.
 

@@ -6,7 +6,7 @@
 
 ## Context and Problem Statement
 
-FAF had been running MediaWiki since around 2013 (see ADR-0007). It ran as a PHP container in faf-stack and was
+FAF had been running MediaWiki since around 2013 (see [ADR-0007](0007-use-mediawiki-as-wiki.md)). It ran as a PHP container in faf-stack and was
 switched to the upstream MediaWiki LTS image in [faf-stack#127](https://github.com/FAForever/faf-stack/pull/127) in
 January 2020. Several problems remained:
 * Editors needed a separate wiki account, there was no login with the FAF account.
@@ -24,7 +24,7 @@ barely changed in years. p4block made it a requirement that any new wiki must su
 
 * Low operational and maintenance effort
 * A modern editor and look that attracts contributors
-* Possibility to log in with the FAF account via OAuth2 (see ADR-0046)
+* Possibility to log in with the FAF account via OAuth2 (see [ADR-0046](0046-replace-api-as-identity-server-with-ory-hydra-and-faf-user-service.md))
 * Self-hosted, so FAF keeps control over content and login
 
 ## Considered Options

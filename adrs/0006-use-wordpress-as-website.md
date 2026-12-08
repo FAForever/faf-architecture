@@ -21,7 +21,7 @@
 
 Chosen option: "Wordpress", there is no further reasoning documented.
 
-Superseded by ADR-0018.
+Superseded by [ADR-0018](0018-introduce-new-express-js-website.md).
 
 ### Positive Consequences <!-- optional -->
 

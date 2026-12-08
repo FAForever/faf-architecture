@@ -6,7 +6,7 @@
 
 ## Context and Problem Statement
 
-All FAF web services in faf-stack are exposed via an Nginx reverse proxy (see ADR-0014) using the
+All FAF web services in faf-stack are exposed via an Nginx reverse proxy (see [ADR-0014](0014-use-nginx-as-reverse-proxy.md)) using the
 jwilder/nginx-proxy + Let's Encrypt companion combination. This setup was outdated (old Nginx version), the
 nginx-proxy project was hardly maintained anymore, and the configuration was poorly understood by the remaining
 admins. Changing it was considered risky, and manual tweaks inside the container did not survive a container

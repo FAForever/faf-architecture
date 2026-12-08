@@ -6,7 +6,7 @@
 
 ## Context and Problem Statement
 
-With the switch to Kubernetes (see ADR-0053), one of the main goals was to manage the whole cluster state via Git:
+With the switch to Kubernetes (see [ADR-0053](0053-switch-from-docker-compose-to-k8s.md)), one of the main goals was to manage the whole cluster state via Git:
 every change is committed to a repository and then deployed automatically, making SSH logins for regular duties
 obsolete. Application maintainers should be able to update versions and configuration through pull requests without
 getting access to the server, and the actual state of the cluster should be visible.

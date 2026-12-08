@@ -9,7 +9,7 @@
 In December 2019 FAF prepared the move of production to a new dedicated Hetzner server. The original plan was a plain
 Ubuntu installation with a RAID 1 ext4 partition for the system and a mirrored, compressed ZFS pool for the FAF data.
 
-All FAF services already ran as Docker containers managed by docker-compose (see ADR-0019), so the host operating
+All FAF services already ran as Docker containers managed by docker-compose (see [ADR-0019](0019-use-docker-and-docker-compose.md)), so the host operating
 system only had to provide a small set of things: Docker, users and SSH keys, the file system, backups and a few
 scheduled jobs. However, this host configuration was done manually on the server and was neither versioned nor
 reproducible. The server also had performance problems caused by disk I/O (e.g. database queries causing several
@@ -51,7 +51,7 @@ ZFS dataset.
 * OS upgrades are atomic and can be rolled back
 * ZFS snapshots are used as a safety net for risky maintenance, e.g. before updates
   ([faf-stack#167](https://github.com/FAForever/faf-stack/pull/167)) and during the MariaDB migration in September 2021
-  (see ADR-0043), which had to be reverted several times
+  (see [ADR-0043](0043-migrate-from-mysql-5-7-to-mariadb.md)), which had to be reverted several times
 * ZFS compression (lz4, later zstd) saves space for the large replay and content data
 * Rolling ZFS snapshots and restic backups became the basis of the backup strategy
 

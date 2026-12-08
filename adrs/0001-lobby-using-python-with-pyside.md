@@ -27,7 +27,7 @@ A technology stack has to be selected.
 Chosen option: "Python", there is no further reasoning documented.
 The server was built on the Qt networking classes (e.g. QTcpServer) via the PySide bindings.
 
-Superseded by ADR-0015.
+Superseded by [ADR-0015](0015-replace-qt-with-asyncio-in-lobby-server.md).
 
 ### Positive Consequences <!-- optional -->
 

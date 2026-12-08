@@ -59,12 +59,12 @@ anywhere, and the attacks shifted to the coturn servers.
 Later steps built on this decision:
 
 * October 2023: the largest attack so far flooded the TCP load balancer. Cloudflare only proxies TCP with an enterprise
-  plan, so the lobby connection was tunneled through websockets (see ADR-0058). Cloudflare rate limiting, managed
+  plan, so the lobby connection was tunneled through websockets (see [ADR-0058](0058-tunnel-lobby-server-tcp-traffic-through-websockets.md)). Cloudflare rate limiting, managed
   challenges and threat score rules were enabled for the API. Attacks on the coturn servers led to the icebreaker and
-  managed TURN providers (see ADR-0059, ADR-0060 and ADR-0061).
+  managed TURN providers (see [ADR-0059](0059-introduce-faf-icebreaker.md), [ADR-0060](0060-introduce-xirsys-as-global-turn-server.md) and [ADR-0061](0061-introduce-cloudflare-turn-as-global-turn-server.md)).
 * The test server moved to faforever.xyz and was also proxied by Cloudflare, to match production (November 2023).
 * February 2025: the remaining TCP ports of IRC were closed, so all chat runs over websockets through Cloudflare (see
-  ADR-0063).
+  [ADR-0063](0063-disable-tcp-based-irc-usage.md)).
 * The firewall of the servers only allows connections from Cloudflare and the load balancer (October 2024).
 
 ### Positive Consequences
@@ -80,7 +80,7 @@ The change affected nearly every service, and many things broke along the way:
 
 * All proxied connections arrived from the proxy's IP. Every lobby player got a German flag until the PROXY protocol
   was added. IRC throttled and Z-lined users because everyone came from the same IP, which contributed to the switch
-  to Ergochat (see ADR-0057).
+  to Ergochat (see [ADR-0057](0057-switch-from-unrealircd-anope-to-ergochat.md)).
 * Login rate limiting used the wrong header (Traefik instead of Cloudflare), so many players were locked out at the
   end of May 2023.
 * Wrong flags came back in November 2023 behind the websocket bridge: the lobby server got the IP from

@@ -6,7 +6,7 @@
 
 ## Context and Problem Statement
 
-Players connect to each other via the ICE adapter (see ADR-0030). Connectivity problems in games are hard to
+Players connect to each other via the ICE adapter (see [ADR-0030](0030-rewrite-ice-adapter-in-java.md)). Connectivity problems in games are hard to
 analyse: each ICE adapter only knows its own view of the connections, and the only diagnostics available was a JavaFX
 debug window inside the local adapter. To understand why a game has connection problems, one needs the state of all
 connections of all players of that game at the same time, which was only possible by collecting logs from every

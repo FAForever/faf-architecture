@@ -24,7 +24,7 @@ Chosen option: "Migrate all applications to Docker & Docker Compose", there is n
 Sheeo announced on 11.09.2015 that everything would be moved to Docker containers. The cutover of the production server
 (together with the upgrade to Ubuntu 14) happened at the end of January 2016.
 
-Superseded by ADR-0053.
+Superseded by [ADR-0053](0053-switch-from-docker-compose-to-k8s.md).
 
 ### Positive Consequences <!-- optional -->
 

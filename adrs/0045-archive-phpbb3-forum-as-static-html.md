@@ -6,7 +6,7 @@
 
 ## Context and Problem Statement
 
-With the switch to NodeBB (see ADR-0037) the new forum went live in August 2020. The content of the old phpBB3 forum
+With the switch to NodeBB (see [ADR-0037](0037-switch-from-phpbb3-to-nodebb.md)) the new forum went live in August 2020. The content of the old phpBB3 forum
 was deliberately not migrated: the old category structure, the unverified forum accounts (no link to FAF accounts) and
 outdated content were not wanted in the new forum. Still, the old forum contains years of community knowledge (guides,
 mod and map threads, development history) that is referenced from many places.
@@ -32,7 +32,7 @@ banner was added instead, but people still posted in it in 2021.
 ## Decision Outcome
 
 Chosen option: "Replace phpBB3 with a static HTML copy", because it preserves public content while removing the
-application entirely. Making phpBB3 read-only did not work, and a migration had already been ruled out for ADR-0037.
+application entirely. Making phpBB3 read-only did not work, and a migration had already been ruled out for [ADR-0037](0037-switch-from-phpbb3-to-nodebb.md).
 
 Before the shutdown the moderation team was given a last call (31.03.2021) to back up reports from the hidden
 moderation areas. The forum was then crawled into static HTML files, and in
