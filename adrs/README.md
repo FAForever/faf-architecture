@@ -7,7 +7,7 @@ Many of the older records were written retroactively from GitHub history, the Wa
 FAF Slack/Zulip history. Records are numbered in chronological order of the decision date. Dates written as
 "around YYYY" are approximations.
 
-**64 decisions:** ✅ 42 accepted · ♻️ 19 superseded · ❌ 3 rejected
+**65 decisions:** ✅ 43 accepted · ♻️ 19 superseded · ❌ 3 rejected
 
 | Status | Meaning |
 |---|---|
@@ -152,6 +152,7 @@ FAF Slack/Zulip history. Records are numbered in chronological order of the deci
 | [0062](0062-use-github-sso-for-grafana.md) | [Use Github SSO for Grafana](0062-use-github-sso-for-grafana.md) | 19.01.2025 | ✅ accepted | Brutus5000 |
 | [0063](0063-disable-tcp-based-irc-usage.md) | [Disable tcp based IRC usage (websocket only)](0063-disable-tcp-based-irc-usage.md) | 20.02.2025 | ✅ accepted | Brutus5000 |
 | [0064](0064-rewrite-ice-adapter-in-go.md) | [Rewrite ice adapter in Go](0064-rewrite-ice-adapter-in-go.md) | 25.02.2025 | ✅ accepted | Brutus5000 |
+| [0065](0065-use-tilt-for-integration-testing-of-gitops-stack.md) | [Use Tilt for integration testing of the gitops-stack](0065-use-tilt-for-integration-testing-of-gitops-stack.md) | 23.12.2025 | ✅ accepted | Sheikah, Brutus5000 |
 
 ## Writing a new ADR
 
