@@ -158,7 +158,7 @@ FAF Slack/Zulip history. Records are numbered in chronological order of the deci
 
 | # | Decision | Date | Status | Deciders |
 |---|---|---|---|---|
-| [0066](0066-introduce-faf-message-broker.md) | [Introduce FAF message broker as gateway between clients and backend services](0066-introduce-faf-message-broker.md) | 11.10.2026 | ✅ accepted | Sheikah |
+| [0066](0066-introduce-faf-message-broker.md) | [Introduce FAF message broker as gateway between clients and backend services](0066-introduce-faf-message-broker.md) | 11.10.2026 | ✅ accepted | Sheikah, Brutus5000 |
 
 ## Writing a new ADR
 
