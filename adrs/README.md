@@ -7,7 +7,7 @@ Many of the older records were written retroactively from GitHub history, the Wa
 FAF Slack/Zulip history. Records are numbered in chronological order of the decision date. Dates written as
 "around YYYY" are approximations.
 
-**65 decisions:** ✅ 43 accepted · ♻️ 19 superseded · ❌ 3 rejected
+**66 decisions:** ✅ 44 accepted · ♻️ 19 superseded · ❌ 3 rejected
 
 | Status | Meaning |
 |---|---|
@@ -17,7 +17,7 @@ FAF Slack/Zulip history. Records are numbered in chronological order of the deci
 
 ## Decisions by year
 
-[2011](#2011) · [2013](#2013) · [2014](#2014) · [2015](#2015) · [2016](#2016) · [2017](#2017) · [2018](#2018) · [2019](#2019) · [2020](#2020) · [2021](#2021) · [2022](#2022) · [2023](#2023) · [2024](#2024) · [2025](#2025)
+[2011](#2011) · [2013](#2013) · [2014](#2014) · [2015](#2015) · [2016](#2016) · [2017](#2017) · [2018](#2018) · [2019](#2019) · [2020](#2020) · [2021](#2021) · [2022](#2022) · [2023](#2023) · [2024](#2024) · [2025](#2025) · [2026](#2026)
 
 ### 2011
 
@@ -153,6 +153,12 @@ FAF Slack/Zulip history. Records are numbered in chronological order of the deci
 | [0063](0063-disable-tcp-based-irc-usage.md) | [Disable tcp based IRC usage (websocket only)](0063-disable-tcp-based-irc-usage.md) | 20.02.2025 | ✅ accepted | Brutus5000 |
 | [0064](0064-rewrite-ice-adapter-in-go.md) | [Rewrite ice adapter in Go](0064-rewrite-ice-adapter-in-go.md) | 25.02.2025 | ✅ accepted | Brutus5000 |
 | [0065](0065-use-tilt-for-integration-testing-of-gitops-stack.md) | [Use Tilt for integration testing of the gitops-stack](0065-use-tilt-for-integration-testing-of-gitops-stack.md) | 23.12.2025 | ✅ accepted | Sheikah, Brutus5000 |
+
+### 2026
+
+| # | Decision | Date | Status | Deciders |
+|---|---|---|---|---|
+| [0066](0066-introduce-faf-message-broker.md) | [Introduce FAF message broker as gateway between clients and backend services](0066-introduce-faf-message-broker.md) | 11.10.2026 | ✅ accepted | Sheikah |
 
 ## Writing a new ADR
 
