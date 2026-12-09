@@ -7,7 +7,7 @@ Many of the older records were written retroactively from GitHub history, the Wa
 FAF Slack/Zulip history. Records are numbered in chronological order of the decision date. Dates written as
 "around YYYY" are approximations.
 
-**66 decisions:** ✅ 44 accepted · ♻️ 19 superseded · ❌ 3 rejected
+**67 decisions:** ✅ 45 accepted · ♻️ 19 superseded · ❌ 3 rejected
 
 | Status | Meaning |
 |---|---|
@@ -159,6 +159,7 @@ FAF Slack/Zulip history. Records are numbered in chronological order of the deci
 | # | Decision | Date | Status | Deciders |
 |---|---|---|---|---|
 | [0066](0066-introduce-faf-message-broker.md) | [Introduce FAF message broker as gateway between clients and backend services](0066-introduce-faf-message-broker.md) | 11.10.2026 | ✅ accepted | Sheikah, Brutus5000 |
+| [0067](0067-introduce-faf-player-service.md) | [Introduce FAF player service and move player state communication out of the lobby server](0067-introduce-faf-player-service.md) | 24.10.2026 | ✅ accepted | Sheikah |
 
 ## Writing a new ADR
 
