@@ -204,7 +204,7 @@ sequenceDiagram
     participant L as Lobby server
     participant I as ICE adapter (Java)
     participant IB as Icebreaker
-    participant T as Cloudflare TURN
+    participant T as TURN servers
     participant P as Other players' ICE adapters
     participant G as Forged Alliance
     participant R as Replay server
