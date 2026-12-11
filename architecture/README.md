@@ -181,8 +181,7 @@ sequenceDiagram
     participant B as Message broker
     participant H as Ory Hydra
     participant MQ as RabbitMQ
-    participant L as Lobby server
-    participant S as Other services
+    participant L as Lobby services
 
     C->>CF: Websocket (ws.faforever.com)
     CF->>B: forward
@@ -192,7 +191,6 @@ sequenceDiagram
     B->>MQ: Publish
     MQ->>L: Consume
     L->>MQ: Reply / push event
-    S->>MQ: Push event (any service)
     MQ->>B: Deliver to session / player / all
     B-->>C: Message
 ```
@@ -207,6 +205,7 @@ sequenceDiagram
     participant I as ICE adapter (Java)
     participant IB as Icebreaker
     participant T as Cloudflare TURN
+    participant P as Other players' ICE adapters
     participant G as Forged Alliance
     participant R as Replay server
     participant TS as Telemetry server
@@ -216,10 +215,14 @@ sequenceDiagram
     C->>I: Start ICE adapter
     I->>IB: Get ICE servers + TURN credentials
     C->>G: Launch game (connects to local ICE adapter)
-    I<<->>T: P2P connection to other players (direct or relayed)
+    I<<->>P: P2P connection (direct)
+    I<<->>T: P2P connection (relayed)
+    T<<->>P: Relay
     I->>TS: Connection telemetry
     G->>R: Stream replay
-    G->>L: Game results (via client)
+    G->>I: Game results
+    I->>C: Game results
+    C->>L: Game results (via broker)
 ```
 
 ### 3.4 After the game
@@ -233,13 +236,16 @@ sequenceDiagram
     participant LS as League service
     participant R as Replay server
     participant API as FAF API
+    participant W as Clients & website
 
     L->>DB: Store game, players, rating changes
     L->>MQ: Publish game result
     MQ->>LS: Consume, update league scores
     LS->>DB: Store league scores
     R->>DB: Store replay metadata
-    API->>DB: Serve stats, replays, ratings to clients & website
+    W->>API: Request stats, replays, ratings
+    API->>DB: Query
+    API-->>W: Stats, replays, ratings
 ```
 
 
@@ -263,7 +269,7 @@ flowchart LR
         p1["faf-apps"] ~~~ p2["faf-infra"] ~~~ p3["faf-ops"]
     end
 
-    cf["Cloudflare"] --> prod
+    cf["Cloudflare"] --> test & prod
 ```
 
 | Namespace | Contents |
