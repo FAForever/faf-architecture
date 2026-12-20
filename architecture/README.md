@@ -1,6 +1,6 @@
 # FAF system landscape
 
-_Draft, derived from the [gitops-stack](https://github.com/FAForever/gitops-stack) and the [ADRs](../adrs/README.md). Last update: 08.12.2026_
+_Last update: 08.12.2026_
 
 This document describes FAF from several views. Each view answers one question, so no single diagram
 has to show everything:
