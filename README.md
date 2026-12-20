@@ -6,8 +6,10 @@ things are the way they are.
 
 ## Contents
 
-* [**Architecture manifesto**](MANIFESTO.md): the guidelines and rules for software development at FAF
+* [**Architecture manifesto**](architecture/MANIFESTO.md): the guidelines and rules for software development at FAF
   (architecture, technology choices, buy-or-make decisions, API design, testing, releases, naming).
+* [**Service hosting rules**](architecture/SERVICE-HOSTING.md): what a core or community-managed service needs before it
+  can run on FAF infrastructure, and how to get it deployed.
 * [**System landscape**](architecture/README.md): an overview of the current FAF landscape from several views
   (services, shared infrastructure, scenarios, deployment).
 * [**Architecture decision records (ADRs)**](adrs/README.md): the history of architecture decisions,
