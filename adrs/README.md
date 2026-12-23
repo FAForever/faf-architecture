@@ -161,7 +161,7 @@ FAF Slack/Zulip history. Records are numbered in chronological order of the deci
 |---|---|---|---|---|
 | [0066](0066-introduce-faf-message-broker.md) | [Introduce FAF message broker as gateway between clients and backend services](0066-introduce-faf-message-broker.md) | 11.10.2026 | ✅ accepted | Sheikah, Brutus5000 |
 | [0067](0067-introduce-faf-player-service.md) | [Introduce FAF player service and move player state communication out of the lobby server](0067-introduce-faf-player-service.md) | 24.10.2026 | ✅ accepted | Sheikah |
-| [0068](0068-introduce-faf-game-service.md) | [Introduce FAF game service and move games out of the lobby server](0068-introduce-faf-game-service.md) | 08.11.2026 | 📝 proposed | Sheikah |
+| [0068](0068-introduce-faf-game-service.md) | [Introduce FAF game service and rating service and move games out of the lobby server](0068-introduce-faf-game-service.md) | 08.11.2026 | 📝 proposed | Sheikah |
 
 ## Writing a new ADR
 

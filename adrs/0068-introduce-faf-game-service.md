@@ -1,4 +1,4 @@
-# Introduce FAF game service and move games out of the lobby server
+# Introduce FAF game service and rating service and move games out of the lobby server
 
 * Status: proposed
 * Deciders: Sheikah
@@ -8,9 +8,14 @@
 
 After the player service took over player state (see [ADR-0067](0067-introduce-faf-player-service.md)), the Python
 lobby server still owned everything about games: hosting and joining custom and coop games, relaying the GPGNet
-messages between the game clients, the `game_info` listings, recording launched and finished games, and announcing the
-results for rating. The matchmaker was built into the same process and created its games directly as `LadderGame`
-objects.
+messages between the game clients, the `game_info` listings, recording launched and finished games, and rating them.
+The matchmaker was built into the same process and created its games directly as `LadderGame` objects.
+
+Rating was tied to games inside the process as well. When a game ended, the lobby server's `GameService` published
+`success.gameResults.create` to RabbitMQ, but the lobby server's own `RatingService` did not listen to it: valid games
+were handed to it directly in memory (marked in the code as a TODO until the rating service listens to the message
+queue). The `RatingService` then wrote the new TrueSkill ratings, published `success.rating.update` (consumed by the
+league service) and refreshed the ratings of the in-memory player objects used by the matchmaker.
 
 Two problems came from that:
 
@@ -31,8 +36,9 @@ can be moved out of the lobby server without changing the client protocol. Games
 * Let games survive a restart or crash of the service that runs them, so it can be deployed at any time
 * Shrink the lobby server to matchmaking and the remaining legacy commands
 * Keep the existing client and GPGNet protocol, so the change is invisible to clients and the game
-* Keep writing games and results to the FAF database in the same format, so the API, rating service and other
-  consumers keep working
+* Keep rating every valid game once games leave the lobby server process
+* Keep writing games, results and ratings to the FAF database in the same format, and keep the `success.gameResults.create`
+  and `success.rating.update` messages, so the API, the league service and other consumers keep working
 
 ## Considered Options
 
@@ -62,8 +68,8 @@ service. It talks to clients and other services only through RabbitMQ and:
   at once
 * Publishes the batched `game_info` listings with the same visibility rules (friends, foes, rating ranges) as before
 * Writes launched and finished games, player scores, teamkills, desyncs, coop results and mod plays to MariaDB, and
-  publishes the results (`success.gameResults.create`) for the rating service and the achievement and event updates for
-  the API, ported from the lobby server's `GameService` and `GameStatsService`
+  publishes the results (`success.gameResults.create`) for rating and the achievement and event updates for the API,
+  ported from the lobby server's `GameService` and `GameStatsService`
 * Continues the game ids from the highest id in `game_stats`, so ids stay unique across the switch
 
 ### Launching games from other services
@@ -104,12 +110,40 @@ message that touches games, players or sessions:
 The service therefore runs as a stateful set with a PostgreSQL database, and can be redeployed while games are being
 played instead of draining them.
 
+### Rating games in a separate rating service
+
+Because the lobby server only rated games handed to it in memory, its `RatingService` would stop rating anything once
+games move to the game service. Instead of rating inside the game service, Sheikah created
+[faf-rating-service](https://github.com/FAForever/faf-rating-service) in December 2026, a stateless service on the same
+Java 25 / Quarkus 4 stack. The game service only decides and records a game's outcome; the rating service turns that
+outcome into ratings:
+
+* The game service writes the finished game's validity and each player's result to MariaDB, then publishes
+  `success.gameResults.create` with the game id and the leaderboard, exactly as the lobby server did
+* The rating service consumes it from a durable, shared queue with a single active consumer and rates one game at a
+  time, so games are rated strictly in the order they finished and two games of the same player are never rated at
+  once. Games published while the rating service is down are rated when it is back.
+* It ignores games that are not `VALID`, repeats the result check and marks games whose results don't decide them as
+  `UNKNOWN_RESULT`, and rates the rest with TrueSkill on the game's leaderboard, starting players without a rating from
+  the leaderboard's initializer chain
+* After games on other leaderboards it raises a player's global rating when the game shows it is too low, as the lobby
+  server did
+* It writes the new ratings and journal entries to `leaderboard_rating` and `leaderboard_rating_journal`, and publishes
+  one `success.rating.update` per change, so the league service keeps working unchanged. The player service picks the
+  new ratings up from the database with its periodic rating poll and broadcasts them to clients.
+
+Keeping rating out of the game service keeps the game service focused on running games, lets the rating algorithm be
+changed and deployed without touching games, and finally implements the message based rating the lobby server's TODO
+asked for.
+
 ### Rollout
 
 The game service and its PostgreSQL database are added to the gitops-stack on the `game-service` branch, which also
-runs the lobby server from its `external-game-service` branch. Neither is merged or deployed yet. Like the player
-service, the lobby server keeps its own game code for now; it no longer receives game commands or GPGNet messages once
-the broker routes them to the game service, and is to be removed after the game service has proven itself.
+runs the lobby server from its `external-game-service` branch. Neither is merged or deployed yet, and the rating
+service has not been added to the gitops-stack yet; both services have to go live together, or finished games are not
+rated. Like the player service, the lobby server keeps its own game and rating code for now; it no longer receives game
+commands or GPGNet messages once the broker routes them to the game service, and is to be removed after the new
+services have proven themselves.
 
 ### Positive Consequences
 
@@ -120,6 +154,8 @@ the broker routes them to the game service, and is to be removed after the game 
   of every game
 * Game commands are validated against the game service's schemas before they reach it
 * Player locks make it explicit which service holds a player, instead of relying on state inside the lobby server
+* Rating is driven by the `success.gameResults.create` message instead of an in-process call, so it can be developed
+  and deployed on its own, and a rating service outage only delays ratings instead of losing them
 
 ### Negative Consequences
 
@@ -135,4 +171,8 @@ the broker routes them to the game service, and is to be removed after the game 
 * One more service with direct access to the MariaDB database, which has to stay compatible with the schema version
   (the service refuses to start below the minimum Flyway version), plus its own PostgreSQL database for snapshots whose
   format has to stay compatible across releases (snapshots in another format are discarded)
-* The old game handling stays in the lobby server as dead code until it is removed
+* Two new services instead of one, and the game service and rating service have to be rolled out together
+* The result check now runs in two places (game service and rating service), which have to agree
+* Ratings are no longer updated in the lobby server's memory right after a game, so the matchmaker sees a player's new
+  rating only once it reloads it (for example on the next login) unless it starts listening to `success.rating.update`
+* The old game and rating handling stays in the lobby server as dead code until it is removed
